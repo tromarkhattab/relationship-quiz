@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اختبار صحة العلاقة الزوجية</title>
+<style>
+body{font-family:Arial, sans-serif;background:#f5f5f5;margin:0;padding:0}
+.container{max-width:800px;margin:40px auto;background:#fff;padding:30px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1)}
+h1{text-align:center}
+.question{margin-top:20px}
+.options label{display:block;margin:6px 0;padding:8px;border-radius:6px;background:#f0f0f0;cursor:pointer}
+button{margin-top:25px;padding:12px 25px;font-size:16px;border:none;border-radius:6px;background:#333;color:#fff;cursor:pointer}
+.result{margin-top:25px;font-size:18px;font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>اختبار صحة العلاقة الزوجية</h1>
+<p>أجب بصدق على الأسئلة التالية لاكتشاف مستوى علاقتك الزوجية.</p>
+
+<form id="quiz">
+
+<div class="question">
+<p>1. كيف يتم حل الخلافات بينكما؟</p>
+<div class="options">
+<label><input type="radio" name="q1" value="3"> نتحدث بهدوء ونصل لحلول</label>
+<label><input type="radio" name="q1" value="2"> نتجاهل المشكلة أحياناً</label>
+<label><input type="radio" name="q1" value="1"> تتحول غالباً إلى مشاجرات</label>
+</div>
+</div>
+
+<div class="question">
+<p>2. كم مرة تتحدثان بعمق عن مشاعركما؟</p>
+<div class="options">
+<label><input type="radio" name="q2" value="3"> بشكل منتظم</label>
+<label><input type="radio" name="q2" value="2"> أحياناً</label>
+<label><input type="radio" name="q2" value="1"> نادراً</label>
+</div>
+</div>
+
+<div class="question">
+<p>3. هل تشعر بالتقدير من شريك حياتك؟</p>
+<div class="options">
+<label><input type="radio" name="q3" value="3"> دائماً تقريباً</label>
+<label><input type="radio" name="q3" value="2"> أحياناً</label>
+<label><input type="radio" name="q3" value="1"> نادراً</label>
+</div>
+</div>
+
+<div class="question">
+<p>4. كيف تتعاملان مع الضغوط المالية؟</p>
+<div class="options">
+<label><input type="radio" name="q4" value="3"> نتعاون ونخطط معاً</label>
+<label><input type="radio" name="q4" value="2"> نحاول لكن يحدث توتر</label>
+<label><input type="radio" name="q4" value="1"> تسبب خلافات كبيرة</label>
+</div>
+</div>
+
+<div class="question">
+<p>5. كم مرة تقضيان وقتاً جيداً معاً بدون مشاكل؟</p>
+<div class="options">
+<label><input type="radio" name="q5" value="3"> كثيراً</label>
+<label><input type="radio" name="q5" value="2"> أحياناً</label>
+<label><input type="radio" name="q5" value="1"> نادراً</label>
+</div>
+</div>
+
+<div class="question">
+<p>6. هل تشعر بالأمان العاطفي مع شريكك؟</p>
+<div class="options">
+<label><input type="radio" name="q6" value="3"> نعم جداً</label>
+<label><input type="radio" name="q6" value="2"> إلى حد ما</label>
+<label><input type="radio" name="q6" value="1"> لا</label>
+</div>
+</div>
+
+<div class="question">
+<p>7. كيف يتم اتخاذ القرارات المهمة في الأسرة؟</p>
+<div class="options">
+<label><input type="radio" name="q7" value="3"> نتخذها معاً</label>
+<label><input type="radio" name="q7" value="2"> أحياناً نتشاور</label>
+<label><input type="radio" name="q7" value="1"> طرف واحد يقرر</label>
+</div>
+</div>
+
+<div class="question">
+<p>8. هل تشعر أن علاقتكما تتحسن مع الوقت؟</p>
+<div class="options">
+<label><input type="radio" name="q8" value="3"> نعم</label>
+<label><input type="radio" name="q8" value="2"> لا تتغير كثيراً</label>
+<label><input type="radio" name="q8" value="1"> تسوء</label>
+</div>
+</div>
+
+<div class="question">
+<p>9. هل يوجد احترام متبادل أثناء الخلاف؟</p>
+<div class="options">
+<label><input type="radio" name="q9" value="3"> نعم دائماً</label>
+<label><input type="radio" name="q9" value="2"> أحياناً</label>
+<label><input type="radio" name="q9" value="1"> غالباً لا</label>
+</div>
+</div>
+
+<div class="question">
+<p>10. هل لديكما رؤية مشتركة للمستقبل؟</p>
+<div class="options">
+<label><input type="radio" name="q10" value="3"> نعم واضحة</label>
+<label><input type="radio" name="q10" value="2"> إلى حد ما</label>
+<label><input type="radio" name="q10" value="1"> لا</label>
+</div>
+</div>
+
+<button type="button" onclick="calculate()">اعرض النتيجة</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function calculate(){
+let total = 0;
+let questions = 10;
+
+for(let i=1;i<=questions;i++){
+let q = document.querySelector('input[name="q'+i+'"]:checked');
+if(!q){
+alert("من فضلك أجب على كل الأسئلة");
+return;
+}
+total += parseInt(q.value);
+}
+
+let resultText = "";
+
+if(total >= 25){
+resultText = "علاقتكما قوية ومستقرة 👍 ولكن الاستمرار في تطوير العلاقة مهم دائماً.";
+}
+else if(total >= 18){
+resultText = "العلاقة جيدة لكنها تحتاج بعض الاهتمام والتطوير.";
+}
+else{
+resultText = "هناك مؤشرات خطر في العلاقة. من المهم العمل على تحسين التواصل وفهم الشريك.";
+}
+
+document.getElementById("result").innerHTML = resultText + "<br><br>لو حابب تطور علاقتك بشكل عملي يمكنك الانضمام إلى برنامج إنقاذ الأسرة.";
+}
+</script>
+
+</body>
+</html>
